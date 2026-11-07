@@ -116,6 +116,24 @@ Then the bonus depends on aura tier and difficulty.
 
 If the aura Enma or Enma EX is active and the enemy Yo-kai has the tribe Enma, the Yo-kai will always get selected. (Aura bonus gets multiplied by battle var `0x344D0364` [default: 1000])
 
+### Non-Befriend Streak Bonus
+In selected fights, the game saves how often the befriend did not succeed and adds a bonus depending on how often you did not befriend (and the difficulty). This counter is reset to zero if a Yo-kai is befriended.  
+A list of encounters that have this streak can be found [here](yw3_streak_encounters.md). The bonuses are as follows:
+
+| Streak / Difficulty | 2     | 3     | 4     | 5     | 6     | 7     | 8     | 9     |
+| ------------------- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| 1                   | 1.8%  | 1.5%  | 1.3%  | 1.1%  | 1%    | 0.9%  | 0.6%  | 0.4%  |
+| 2                   | 2.2%  | 2%    | 1.8%  | 1.6%  | 1.3%  | 1.1%  | 0.9%  | 0.6%  |
+| 3                   | 4.4%  | 4%    | 3.6%  | 3.2%  | 2.6%  | 2.2%  | 1.8%  | 1.5%  |
+| 4                   | 6.6%  | 6%    | 5.4%  | 4.8%  | 3.9%  | 3.3%  | 2.7%  | 2%    |
+| 5                   | 8.8%  | 8%    | 7.2%  | 6.4%  | 5.2%  | 4.4%  | 3.6%  | 2.5%  |
+| 6                   | 11%   | 10%   | 9%    | 8%    | 6.5%  | 5.5%  | 4.5%  | 3%    |
+| 7                   | 13.2% | 12%   | 10.8% | 9.6%  | 7.8%  | 6.6%  | 5.4%  | 3.5%  |
+| 8                   | 15.4% | 14%   | 12.6% | 11.2% | 9.1%  | 7.7%  | 6.3%  | 4%    |
+| 9                   | 17.6% | 16%   | 14.4% | 12.8% | 10.4% | 8.8%  | 7.2%  | 4.5%  |
+| 10                  | 20%   | 18%   | 16%   | 14%   | 12%   | 10%   | 8%    | 5%    |
+
+
 ## How Does Befriending Work (Blasters T)?
 In Blasters T, the [difficulty](README.md#calculating-the-difficulty) for having zero Yo-kai befriended will always be used.
 
@@ -170,7 +188,6 @@ Multiple fragrances cannot stack. The first applied fragrance counts.
 | 8          | 1%        | 2%                        |
 | 9          | 1%        | 1%                        |
 
-
 ### Random Event Befriends
 Some Yo-kai are given to the player in an event and not like most Yo-kai with "[Yo-kai] approaches you". Some of these befriends are also randomly decided.  
 This system however works differently than the one explained above. The befriend chance is hardcoded into a [CExpression](https://github.com/n123git/yw-cond/)
@@ -213,16 +230,16 @@ CHARA_FRIEND_RATE_INFO (
     AuraTier2|False
     AuraTier3|False
     Unk3|False
-    UnkA1|False
-    UnkA2|False
-    UnkA3|False
-    UnkA4|False
-    UnkA5|False
-    UnkA6|False
-    UnkA7|False
-    UnkA8|False
-    UnkA9|False
-    UnkA10|False
+    NonBefrStreak1|False
+    NonBefrStreak2|False
+    NonBefrStreak3|False
+    NonBefrStreak4|False
+    NonBefrStreak5|False
+    NonBefrStreak6|False
+    NonBefrStreak7|False
+    NonBefrStreak8|False
+    NonBefrStreak9|False
+    NonBefrStreak10|False
     UnkB1|False
     UnkB2|False
     BlasterBaseRate|False
@@ -246,9 +263,6 @@ CHARA_FRIEND_RATE_INFO (
 * Unk1: Probably a relic of the poking mechanism. Seems to be unused.
 * Unk2: Probably an Aura Tier 0. Seems to be (maybe accidentally) unused.
 * Unk3: Seems to be unused.
-* UnkAX: A list of 10 bonuses of which zero or one bonus is selected.
-  * It has something to do with battle rules.
-  * reads battle rules which have 4 in the first variable and 2 in the 14th variable, applies bonus depending on flag stored in 15th variable.
 * UnkBX: A list of 2 bonuses of which zero or one bonus is selected.
   * Also something with battle rules. (3 in first variable, 23 in 14th variable)
   * Seems to affect the Seven Gods of Fortune.
