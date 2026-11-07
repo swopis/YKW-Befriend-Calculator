@@ -54,6 +54,12 @@ let tableData = `
 							<label for="blaster_%I">Blaster Level</label>
 							<br />
 							<input type="range" id="blaster_%I" oninput="calculate()" value="0"/>
+							<br />
+							<label id="streak_text_%I" for="streak_%I">Non-Befriend Streak: 0</label>
+							<br />
+							<input type="range" id="streak_%I" oninput="calculate()" value="0" max="10"/>
+							<br />
+							<span id="streak_warning_%I" style="color: orange;"></span>
 			</td>
 `;
 

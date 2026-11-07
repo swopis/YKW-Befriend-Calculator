@@ -674,6 +674,20 @@ const auraBonus = [
 	[ 25, 14, 10, 8, 6, 5, 4, 3 ]
 ];
 
+const streakBonus = [
+	[ 0, 0, 0, 0, 0, 0, 0, 0 ],
+	[ 1.8, 1.5, 1.3, 1.1, 1, 0.9, 0.6, 0.4],
+	[ 2.2, 2, 1.8, 1.6, 1.3, 1.1, 0.9, 0.6],
+	[ 4.4, 4, 3.6, 3.2, 2.6, 2.2, 1.8, 1.5],
+	[ 6.6, 6, 5.4, 4.8, 3.9, 3.3, 2.7, 2],
+	[ 8.8, 8, 7.2, 6.4, 5.2, 4.4, 3.6, 2.5],
+	[ 11, 10, 9, 8, 6.5, 5.5, 4.5, 3],
+	[ 13.2, 12, 10.8, 9.6, 7.8, 6.6, 5.4, 3.5],
+	[ 15.4, 14, 12.6, 11.2, 9.1, 7.7, 6.3, 4],
+	[ 17.6, 16, 14.4, 12.8, 10.4, 8.8, 7.2, 4.5],
+	[ 20, 18, 16, 14, 12, 10, 8, 5]
+];
+
 function calcDiff(id) {
 	let befIdText = document.getElementById("bef_id_" + id);
 	let befCountText = document.getElementById("yk_count_" + id);
@@ -696,9 +710,19 @@ function calcChance(id, updateBefId, setCount) {
 	let aura = getTier("aura");
 	let foodFactor = getFoodFactor(id);
 	let blaster = document.getElementById("blaster_" + id).value;
+	let streak = document.getElementById("streak_" + id).value;
+	let streak_text = document.getElementById("streak_text_" + id);
+	let streak_warning = document.getElementById("streak_warning_" + id);
 	let superstar = checkProp("pop");
 	let unpop = checkProp("unpop");
 	let shrine = checkProp("shrine");
+
+	streak_text.innerHTML = " Non-Befriend Streak: " + (streak == 10 ? ">=" : "") + streak;
+	if (streak > 0) {
+		streak_warning.innerHTML = "Non-Befriend Streak<br />not always applicable.<br /><a href=\"https://github.com/swopis/YW-Befriend-Calculator/blob/master/yw3.md#non-befriend-streak-bonus\">Read more</a>";
+	}else {
+		streak_warning.innerHTML = "";
+	}
 
 	let befIdText = document.getElementById("bef_id_" + id);
 	let befCountText = document.getElementById("yk_count_" + id);
@@ -741,6 +765,7 @@ function calcChance(id, updateBefId, setCount) {
 	chance += shrine ? shrineBonus : 0;
 	chance += auraBonus[aura][befriendId-2];
 	chance += blaster * blasterFactor[befriendId-2];
+	chance += streakBonus[streak][befriendId-2];
 
 	if (chance > 100.0) chance = 100.0;
 
